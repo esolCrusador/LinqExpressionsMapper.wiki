@@ -4,7 +4,7 @@ Properties Mapper allows to see exact mapping acions and to debug them and get e
 
 To use property mapper you need to implement `IPropertiesMapper<TSourceModel, TTargetModel>` interface.
 
-[Here is example of mapper implementation](https://github.com/esolCrusador/GloryS.Common.Samples/blob/master/GloryS.LinqSample/Models/EnrollmentModel.cs)
+[Here is example of mapper implementation](https://github.com/esolCrusador/LinqExpressionsMapper.Samples/blob/master/LinqExpressionsMapper.Samples/Models/EnrollmentModel.cs)
 
     public class EnrollmentModel : IPropertiesMapper<Enrollment, EnrollmentModel>
     {
