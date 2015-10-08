@@ -30,7 +30,7 @@ Methods group `.ResolveSelect<TSource, TDest>()` is used when `TDest` implements
 To see most of examples you can browse [AllExamples folder](https://github.com/esolCrusador/LinqExpressionsMapper.Samples/tree/master/LinqExpressionsMapper.Samples/AllExamples) of [LinqExpressionsMapper.Samples project](https://github.com/esolCrusador/LinqExpressionsMapper.Samples).
 
 ### Projection expression extension.
-To extend one **projection expression** with others we have [4 methods for reuse](https://github.com/esolCrusador/LinqExpressionsMapper/blob/master/Extensions/Linq/Expressions/ClassBehaviourExpressionExtensions.cs).
+To extend one **projection expression** with others we have [4 methods for reuse](https://github.com/esolCrusador/LinqExpressionsMapper/blob/master/src/LinqExpressionsMapper/Extensions/LinqExpression/ClassBehaviourExpressionExtensions.cs).
 
 `InheritInit<>(this Expression<> init, Expression<> baseInit)` - Combines two Projection expressions into one. Projection of child class is extended with Projection of entity (base entity) on base class. Projection of members initialized in baseInit expression and not not initialized in init expression will be copied.
 
