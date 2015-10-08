@@ -139,7 +139,7 @@ As a result `courseFullSelect.ToString()` shows us next generated expression:
             })
     };
 
-[You can see full example code here](https://github.com/esolCrusador/LinqExpressionsMapper.Samples/blob/master/LinqExpressionsMapper.Sample/AllExamples/ExpressionsCombinationExample.cs).
+[You can see full example code here](https://github.com/esolCrusador/LinqExpressionsMapper.Samples/tree/master/LinqExpressionsMapper.Samples/AllExamples/ExpressionsCombinationExample.cs).
 Combination logic seems to be complicated, but we didn't copy paste any part of projection expression code, just raw reuse. Btw expressions combination complexity can be reduced by `ISelectExpression<>`, `Mapper` usage.
 
 To see more info about expression reuse visit [Projection Expressions wiki page](https://github.com/esolCrusador/LinqExpressionsMapper).
