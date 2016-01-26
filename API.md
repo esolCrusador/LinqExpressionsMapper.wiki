@@ -16,7 +16,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
 <br/>
  — Registers all implemented `IPropertiesMapper<TSource,TDest>`, `ISelectExpression<TSource, TSelect>`, and etc. of mapper in _Cache_.
-3. **Mapper...GetExpression**
+3. **Mapper...GetExpression()**
 <br/>
 `var expr = Mapper.From<TSource>().To<TDest>().GetExpression();` or 
 <br/>
@@ -41,7 +41,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>();`
 <br/>
  — Initializes Expression from Factories _Cache_ using _param_ or receives _Factory_ from _TMapper_ instance.
-4. **Mapper...Map**
+4. **Mapper...Map()**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
 `TDest dest = Mapper.From<TSource>(source).To<TDest>();`
@@ -54,5 +54,14 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `TDest dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>();`
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Using<TMapper>().Map();`
+<br/> 
  — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
 5. **Enumerable.Map().Select()**
+<br/>
+`IEnumerable result = enumerable.Map().To<TDest>()`
+<br/>
+ — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
+<br/>
+`IEnumerable result = enumerable.Map().To<TDest>(m=>m.Using<TMapper>());`
+<br/>
+ — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
