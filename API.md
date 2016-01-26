@@ -10,7 +10,34 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `Mapper.Register(/*IPropertiesMapper<TSource, TDest>*/mapper);` or `Mapper.Register(/*ISelectExpression<TSource, TDest>*/mapper);` or `Mapper.Register(/*IDynamicSelectExpression<TSource, TDest>*/mapper);`
 <br/>
-   Registers PropertiesMapper or SelectExpression, registered Mapping Delegates and Projection Expressions can be used later.
-2. ## RegisterAll
+ — Registers PropertiesMapper or SelectExpression in _Cache_, registered Mapping Delegates and Projection Expressions can be used later.
+2. **RegisterAll**
+<br/>
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
-   Registers all implemented `IPropertiesMapper<TSource,TDest>` of mapper.
+<br/>
+ — Registers all implemented `IPropertiesMapper<TSource,TDest>`, `ISelectExpression<TSource, TSelect>`, and etc. of mapper in _Cache_.
+3. **GetExpression**
+<br/>
+`var expr = Mapper.From<TSource>().To<TDest>().GetExpression();` or 
+<br/>
+`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>();`
+<br/>
+ — Gets Expression from _Cache_ or tries to receive _Factory_ from _TDest_ instance.
+<br/>
+`var expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>().GetExpression();` or
+<br/>
+`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>();`
+<br/> 
+ — Gets Expression from _Cache_ or receives _Factory_ from _TMapper_ instance.
+<br/>
+`var expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).GetExpression();` or 
+<br/>
+`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param);`
+<br/>
+ — Initializes Expression from Factories _Cache_ using _param_ or tries to receive _Factory_ from _TDest_ instance.
+<br/>
+`var expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>().GetExpression();` or 
+<br/>
+`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>();`
+<br/>
+ — Initializes Expression from Factories _Cache_ using _param_ or receives _Factory_ from _TMapper_ instance.
