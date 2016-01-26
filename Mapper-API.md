@@ -4,7 +4,7 @@ Here is sample project [LinqExpressionsMapper.Samples](https://github.com/esolCr
 You can find more info in [wiki](https://github.com/esolCrusador/LinqExpressionsMapper/wiki).
 Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressionsMapper).
 
-## API
+## Mapper _Cache_ API
 
 1. **Mapper.Register()** 
 <br/>
