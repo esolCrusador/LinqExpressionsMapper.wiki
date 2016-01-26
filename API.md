@@ -26,9 +26,9 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `var expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>().GetExpression();` or
 <br/>
-`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>();`
+`Expression<Func<TSource, TDest>> e = Mapper.From<TSource>().To<TDest>().Using<TSelect>();`
 <br/> 
- — Gets Expression from _Cache_ or receives _Factory_ from _TMapper_ instance.
+ — Gets Expression from _Cache_ or receives _Factory_ from _TSelect_ instance.
 4. **Mapper...Map()**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
