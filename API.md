@@ -6,8 +6,9 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 API
 
+1. ## Register
 `Mapper.Register(/*IPropertiesMapper, ISelectExpression, IDynamicSelectExpression*/mapper);`
    Registers PropertiesMapper or SelectExpression, registered Mapping Delegates and Projection Expressions can be used later.
-
+2. ## RegisterAll
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
    Registers all implemented `IPropertiesMapper<TSource,TDest>` of mapper.
