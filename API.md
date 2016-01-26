@@ -33,14 +33,15 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
 <br/>
-`TDest dest = Mapper.From<TSource>(source).To<TDest>();`
+`TDest dest = Mapper.From<TSource>(source).To<TDest>();` or
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Map();`
+<br/>
  — Maps source to dest. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>().Map();` or
 <br/>
-`TDest dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>();`
+`TDest dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>();` or
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Using<TMapper>().Map();`
 <br/> 
