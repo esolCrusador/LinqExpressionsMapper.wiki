@@ -29,18 +29,6 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>();`
 <br/> 
  — Gets Expression from _Cache_ or receives _Factory_ from _TMapper_ instance.
-<br/>
-`var expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).GetExpression();` or 
-<br/>
-`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param);`
-<br/>
- — Initializes Expression from Factories _Cache_ using _param_ or tries to receive _Factory_ from _TDest_ instance.
-<br/>
-`var expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>().GetExpression();` or 
-<br/>
-`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>();`
-<br/>
- — Initializes Expression from Factories _Cache_ using _param_ or receives _Factory_ from _TMapper_ instance.
 4. **Mapper...Map()**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
@@ -58,10 +46,17 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
  — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
 5. **Enumerable.Map().Select()**
 <br/>
-`IEnumerable result = enumerable.Map().To<TDest>()`
+`IEnumerable<TDest> result = enumerable.Map().To<TDest>();`
 <br/>
  — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
 <br/>
-`IEnumerable result = enumerable.Map().To<TDest>(m=>m.Using<TMapper>());`
+`IEnumerable<TDest> result = enumerable.Map().To<TDest>(m=>m.Using<TMapper>());`
 <br/>
  — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
+6. **Queryable.Project().To()**
+<br/>
+`IQueryable<TDest> result = queryable.Project().To<TDest>();`
+<br/>
+ — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or tries to receive it from _TDest_ instance.
+`IQueryable<TDest> reult = queryable.Project().To<TDest>(p=>p.Using<TSelect>());`
+ — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or receives it from _TMapper_ instance.
