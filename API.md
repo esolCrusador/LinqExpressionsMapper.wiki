@@ -6,17 +6,17 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 ## API
 
-1. **Register** 
+1. **Mapper.Register()** 
 <br/>
 `Mapper.Register(/*IPropertiesMapper<TSource, TDest>*/mapper);` or `Mapper.Register(/*ISelectExpression<TSource, TDest>*/mapper);` or `Mapper.Register(/*IDynamicSelectExpression<TSource, TDest>*/mapper);`
 <br/>
  — Registers PropertiesMapper or SelectExpression in _Cache_, registered Mapping Delegates and Projection Expressions can be used later.
-2. **RegisterAll**
+2. **Mapper.RegisterAll()**
 <br/>
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
 <br/>
  — Registers all implemented `IPropertiesMapper<TSource,TDest>`, `ISelectExpression<TSource, TSelect>`, and etc. of mapper in _Cache_.
-3. **GetExpression**
+3. **Mapper...GetExpression**
 <br/>
 `var expr = Mapper.From<TSource>().To<TDest>().GetExpression();` or 
 <br/>
@@ -41,7 +41,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>();`
 <br/>
  — Initializes Expression from Factories _Cache_ using _param_ or receives _Factory_ from _TMapper_ instance.
-4. **Map**
+4. **Mapper...Map**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
 `TDest dest = Mapper.From<TSource>(source).To<TDest>();`
@@ -55,3 +55,4 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Using<TMapper>().Map();`
  — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
+5. **Enumerable.Map().Select()**
