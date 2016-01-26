@@ -8,7 +8,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 1. **Register** 
 <br/>
-`Mapper.Register(/*IPropertiesMapper, ISelectExpression, IDynamicSelectExpression*/mapper);`
+`Mapper.Register(/*IPropertiesMapper or ISelectExpression or IDynamicSelectExpression*/mapper);`
 <br/>
    Registers PropertiesMapper or SelectExpression, registered Mapping Delegates and Projection Expressions can be used later.
 2. ## RegisterAll
