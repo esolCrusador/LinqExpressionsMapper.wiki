@@ -41,3 +41,17 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>().WithParam<TParam>(param).Using<TSelect>();`
 <br/>
  — Initializes Expression from Factories _Cache_ using _param_ or receives _Factory_ from _TMapper_ instance.
+4. **Map**
+<br/>
+`var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
+`TDest dest = Mapper.From<TSource>(source).To<TDest>();`
+<br/>
+`Mapper.From<TSource>(source).To<TDest>(dest).Map();`
+ — Maps source to dest. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
+<br/>
+`var dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>().Map();` or
+<br/>
+`TDest dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>();`
+<br/>
+`Mapper.From<TSource>(source).To<TDest>(dest).Using<TMapper>().Map();`
+ — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
