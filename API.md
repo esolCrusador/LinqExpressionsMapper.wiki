@@ -32,6 +32,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 4. **Mapper...Map()**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
+<br/>
 `TDest dest = Mapper.From<TSource>(source).To<TDest>();`
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Map();`
