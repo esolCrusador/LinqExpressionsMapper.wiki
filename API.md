@@ -6,5 +6,5 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 API
 
-* 1.`Mapper.Register(/*IPropertiesMapper, ISelectExpression, IDynamicSelectExpression*/mapper);`
+`Mapper.Register(/*IPropertiesMapper, ISelectExpression, IDynamicSelectExpression*/mapper);`
    Registers PropertiesMapper or SelectExpression, registered Mapping Delegates and Projection Expressions can be used later.
