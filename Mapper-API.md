@@ -97,27 +97,11 @@ Example:
 `select = select.ApplyExpressions();`
 
 `select = select.AddMemberInit(`
+ ` s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),`
+ ` s => s.PositiveGradedCourses,`
+ ` Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
+`select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());`
 
-                    s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),
-                    s => s.PositiveGradedCourses,
-                    Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
-                select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
-
-1. Inheritance
-<br/>
-`Expression<Func<Course, CourseModel>> select = course => new CourseModel`
-<br/>
-`{`
-<br/>
-   `Name = course.Title,`
-<br/>
-   `EnrollmentsCount = course.Enrollments.Count`
-<br/>
-`};`
-<br/>
-`select = select.InheritInit(Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
-<br/>
-<br/>
 `// Result: Expression<Func<Course, CourseModel>> select = course => new CourseModel`
 <br/>
 `//{`
@@ -129,3 +113,5 @@ Example:
    `//CourseId = course.CourseID,//Base Init`
 <br/>
 `//};`
+
+1. Inheritance
