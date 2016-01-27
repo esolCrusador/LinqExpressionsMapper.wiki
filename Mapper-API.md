@@ -151,5 +151,3 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
         Courses = student.Enrollments.Select(er => memberInit.Invoke(er.Course))
     };
     select = select.ApplyExpressions();
-
-**Result**
