@@ -18,17 +18,17 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
  — Registers all implemented `IPropertiesMapper<TSource,TDest>`,<br/> `ISelectExpression<TSource, TSelect>`, and etc. of mapper in _Cache_.
 3. **Mapper...GetExpression()**
 <br/>
-`var expr = Mapper.From<TSource>().To<TDest>().GetExpression();` or 
-<br/>
-`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>();`
-<br/>
- — Gets Expression from _Cache_ or tries to receive _Factory_ from _TDest_ instance.
-<br/>
 `var expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>().GetExpression();` or
 <br/>
 `Expression<Func<TSrc, TDest>> e = Mapper.From<TSrc>().To<TDest>().Using<TSelect>();`
 <br/> 
- — Gets Expression from _Cache_ or receives _Factory_ from _TSelect_ instance.
+ — Gets Expression from _Cache_ or receives _Expression_ _Factory_ from _TSelect_ instance. _TSelect_ should implement `ISelectExpression<TSource, TDest>`.
+<br/>
+`var expr = Mapper.From<TSource>().To<TDest>().GetExpression();` or 
+<br/>
+`Expression<Func<TSource, TDest>> expr = Mapper.From<TSource>().To<TDest>();`
+<br/>
+ — Gets Expression from _Cache_ or tries to receive _Expression_ _Factory_ from _TDest_ instance. _TDest_ should implement `ISelectExpression<TSource, TDest>`.
 4. **Mapper...Map()**
 <br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
