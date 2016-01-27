@@ -86,10 +86,10 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 ## Expressions Extensions API
 1. Inheritance
 <br/>
-Expression<Func<Course, CourseModel>> select = course => new CourseModel
-{
-   Name = course.Title,
-   EnrollmentsCount = course.Enrollments.Count
-};
+`Expression<Func<Course, CourseModel>> select = course => new CourseModel`
+`{`
+   `Name = course.Title,`
+   `EnrollmentsCount = course.Enrollments.Count`
+`};`
 
-select = select.InheritInit(Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
+`select = select.InheritInit(Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
