@@ -135,6 +135,9 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 2. **AddMemberInit**
 
     `select = select.AddMemberInit(
+<br/>
         s => s.Enrollments.Select(e => e.Course),
+<br/>
         s => s.PositiveGradedCourses,
+<br/>
         Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
