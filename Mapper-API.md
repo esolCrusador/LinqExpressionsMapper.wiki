@@ -144,6 +144,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
  — Adds Target _Single_(_Enumerable_) `member` initialization from _Single_(_Enumerable_) `sourceMember` using `memberInit` projection expression.
 3. **ApplyExpressions** expressions **Invoke**
 <br/>
+
     Expression<Func<Student, StudentWithCoursesModel>> select = student =>
         new StudentWithCoursesModel
         {
