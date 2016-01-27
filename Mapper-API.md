@@ -145,6 +145,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 3. **ApplyExpressions** expressions **Invoke**
 
 <br/>
+
     select = student => new StudentWithCoursesModel
     {
         Courses = student.Enrollments.Select(er => memberInit.Invoke(er.Course))
