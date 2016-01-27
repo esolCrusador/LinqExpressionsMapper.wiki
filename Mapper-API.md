@@ -133,7 +133,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
  — Combines two Projection expressions into one. Projection of child class is extended with Projection of entity (base entity) on base class. Projection of members initialized in baseInit expression and not not initialized in init expression will be copied. For example: `StudentId = student.ID` from `baseExpression`.
 2. **AddMemberInit**
-<br/>
+
     select = select.AddMemberInit(
         s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),
         s => s.PositiveGradedCourses,
