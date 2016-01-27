@@ -17,6 +17,9 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `ISelectExpression<TSource, TDest, TParam>`
 <br/>
  — Class implementing this interface implements `Expression<Func<TSource, TDest>> GetExpression(TParam param)` method and in fact is factory of projection expression. If this method is used via _Mapper_ Class than _Factory_ _Delegate_ is cached. And this Expression can be received from _Mapper_ via `WithParam(param)` methods.
+2. **Properties Mapping Delegate**
+`IPropertiesMapper<TSource, TDest>`
+ — Class implementing this interface implements `void MapProperties(TSource source, TDest dest)` method. If this method is used via _Mapper_ Class than mapping _Delegate_ is cached.
 
 ## Mapper _Cache_ API
 
