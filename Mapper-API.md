@@ -4,6 +4,13 @@ Here is sample project [LinqExpressionsMapper.Samples](https://github.com/esolCr
 You can find more info in [wiki](https://github.com/esolCrusador/LinqExpressionsMapper/wiki).
 Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressionsMapper).
 
+## Inerfaces
+1. **Projection Expression Factory** 
+<br/>
+`ISelectExpression<TSource, TDest>`
+<br/>
+ — Class implementing this interface contains `Expression<Func<TSource, TDest>> GetExpression()` method and in fact is factory of projection expression. If this method is used via _Mapper_ Class it is cached and executed only _once_.
+
 ## Mapper _Cache_ API
 
 1. **Mapper.Register()** 
