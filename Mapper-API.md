@@ -89,19 +89,27 @@ Example:
 `Expression<Func<Student, StudentWithCoursesModel>> select = student => new StudentWithCoursesModel`
 <br/>
  ` {`
+<br/>
   `   MaxGade = student.Enrollments.Max(e=>e.Grade),`
+<br/>
   `   Courses = Mapper.From<Course>().To<CourseBaseModel>()`
 <br/>
-  `.GetExpression().InvokeEnumerable(student.Enrollments.Select(er=>er.Course)),`
+  `.GetExpression().InvokeEnumerable(student.Enrollments.Select(er=>er.Course))`
+<br/>
  `};`
+<br/>
 `select = select.ApplyExpressions();`
 
 `select = select.AddMemberInit(`
+<br/>
  ` s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),`
+<br/>
  ` s => s.PositiveGradedCourses,`
+<br/>
  ` Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
+<br/>
 `select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());`
-
+<br/>
 `// Result: Expression<Func<Course, CourseModel>> select = course => new CourseModel`
 <br/>
 `//{`
