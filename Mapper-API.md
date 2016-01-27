@@ -10,7 +10,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `Mapper.Register(/*IPropertiesMapper<TSource, TDest>*/mapper);` or `Mapper.Register(/*ISelectExpression<TSource, TDest>*/mapper);` or `Mapper.Register(/*IDynamicSelectExpression<TSource, TDest>*/mapper);`
 <br/>
- — Registers PropertiesMapper or SelectExpression in _Cache_, registered Mapping Delegates and Projection Expressions can be used later.
+ — Registers PropertiesMapper or SelectExpression in _Cache_, registered Mapping Delegates and Projection Expression Factories can be used later.
 2. **Mapper.RegisterAll()**
 <br/>
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
