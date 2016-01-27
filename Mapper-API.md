@@ -86,12 +86,13 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 ## Expressions Extensions API
 Example:
 
-    Expression<Func<Student, StudentWithCoursesModel>> select = student => new StudentWithCoursesModel
-    {
-        MaxGade = student.Enrollments.Max(e => e.Grade),
-        Courses = Mapper.From<Course>().To<CourseBaseModel>().GetExpression()
-            .InvokeEnumerable(student.Enrollments.Select(er => er.Course)),
-    };
+    Expression<Func<Student, StudentWithCoursesModel>> select = student =>
+        new StudentWithCoursesModel
+        {
+            MaxGade = student.Enrollments.Max(e => e.Grade),
+            Courses = Mapper.From<Course>().To<CourseBaseModel>().GetExpression()
+                .InvokeEnumerable(student.Enrollments.Select(er => er.Course)),
+        };
     select = select.ApplyExpressions();
 
     select = select.AddMemberInit(
@@ -101,7 +102,8 @@ Example:
 
     select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
 
-    // RESULT:
+**Result**
+
     //select = student => new StudentWithCoursesModel
     //{
     //    StudentId = student.ID,
@@ -115,7 +117,8 @@ Example:
     //            CourseName = course.Title,
     //            Credits = course.Credits
     //        }),
-    //    PositiveGradedCourses = student.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course)
+    //    PositiveGradedCourses = student.Enrollments.Where(e => e.Grade <= Grade.C)
+    //        .Select(e => e.Course)
     //        .Select(course => new CourseBaseModel
     //        {
     //            CourseId = course.CourseID,
