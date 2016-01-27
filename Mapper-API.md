@@ -142,7 +142,8 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `        Mapper.From<Course>().To<CourseBaseModel>().GetExpression()/*memberInit*/);`
  — Adds Target _Single_(_Enumerable_) `member` initialization from _Single_(_Enumerable_) `sourceMember` using `memberInit` projection expression.
-3. **ApplyExpressions** expressions **Invoke**
+3. **ApplyExpressions** expressions **Invoke**, **InvokeEnumerable**
+
 <br/>
 
     select = student => new StudentWithCoursesModel
@@ -150,3 +151,4 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
         Courses = student.Enrollments.Select(er => memberInit.Invoke(er.Course))
     };
     select = select.ApplyExpressions();
+ — `expr.Invoke(param)`(`expr.InvokeEnumerable(enumerableParam)`) creates placeholder for `expr` invokation. It means that when `ApplyExpressions()` method is called all `Invoke`, `InvokeEnumerable` methods are replaced with `expr` body with `param` argument.
