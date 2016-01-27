@@ -100,12 +100,12 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `// Result: Expression<Func<Course, CourseModel>> select = course => new CourseModel`
 <br/>
-`{`
+`//{`
 <br/>
-   `Name = course.Title,`
+   `//Name = course.Title,`
 <br/>
-   `EnrollmentsCount = course.Enrollments.Count`,
+   `//EnrollmentsCount = course.Enrollments.Count`,
 <br/>
-   `CourseId = course.CourseID,//Base Init`
+   `//CourseId = course.CourseID,//Base Init`
 <br/>
-`};`
+`//};`
