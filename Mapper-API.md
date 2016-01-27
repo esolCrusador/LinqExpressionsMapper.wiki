@@ -60,6 +60,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `IQueryable<TDest> result = queryable.Project().To<TDest>();`
 <br/>
  — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or tries to receive it from _TDest_ instance.
+<br/>
 `IQueryable<TDest> reult = queryable.Project().To<TDest>(p=>p.Using<TSelect>());`
 <br/>
  — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or receives it from _TMapper_ instance.
