@@ -151,3 +151,5 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
             Courses = Mapper.From<Course>().To<CourseBaseModel>().GetExpression()
                 .InvokeEnumerable(student.Enrollments.Select(er => er.Course)),
         };
+
+    select = select.ApplyExpressions();
