@@ -46,7 +46,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `Mapper.From<TSource>(source).To<TDest>(dest).Map();`
 <br/>
  — Maps source to dest. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance (if `IPropertiesMapper<TSource, TDest>` is implemented).
-5. **Enumerable.Map().Select()**
+5. **Enumerable.Map().To()**
 <br/>
 `IEnumerable<TDest> result = enumerable.Map().To<TDest>(m=>m.Using<TMapper>());`
 <br/>
