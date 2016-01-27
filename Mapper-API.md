@@ -85,7 +85,8 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 ## Expressions Extensions API
 Example:
-`                Expression<Func<Student, StudentWithCoursesModel>> select = student =>
+
+                Expression<Func<Student, StudentWithCoursesModel>> select = student =>
                     new StudentWithCoursesModel
                     {
                         MaxGade = student.Enrollments.Max(e => e.Grade),
@@ -99,7 +100,8 @@ Example:
                     s => s.PositiveGradedCourses,
                     Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
 
-                select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());`
+                select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
+
 `// Result: Expression<Func<Course, CourseModel>> select = course => new CourseModel`
 <br/>
 `//{`
