@@ -144,6 +144,8 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
  — Adds Target _Single_(_Enumerable_) `member` initialization from _Single_(_Enumerable_) `sourceMember` using `memberInit` projection expression.
 3. **ApplyExpressions** expressions **Invoke**
 
+**Example:**
+
     Expression<Func<Student, StudentWithCoursesModel>> select = student =>
         new StudentWithCoursesModel
         {
@@ -159,3 +161,5 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
         Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
 
     select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
+
+**Result**
