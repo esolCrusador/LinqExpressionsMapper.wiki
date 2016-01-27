@@ -84,6 +84,26 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 
 ## Expressions Extensions API
+Example:
+<br/>
+`Expression<Func<Student, StudentWithCoursesModel>> select = student =>`
+<br/>
+ ` new StudentWithCoursesModel`
+<br/>
+ ` {`
+  ` MaxGade = student.Enrollments.Max(e=>e.Grade),`
+  ` Courses = Mapper.From<Course>().To<CourseBaseModel>()`
+<br/>
+`.GetExpression().InvokeEnumerable(student.Enrollments.Select(er=>er.Course)),`
+                    };
+                select = select.ApplyExpressions();
+
+                select = select.AddMemberInit(
+                    s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),
+                    s => s.PositiveGradedCourses,
+                    Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
+                select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
+
 1. Inheritance
 <br/>
 `Expression<Func<Course, CourseModel>> select = course => new CourseModel`
