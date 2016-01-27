@@ -31,36 +31,36 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
  — Gets Expression from _Cache_ or tries to receive _Expression_ _Factory_ from _TDest_ instance. _TDest_ should implement `ISelectExpression<TSource, TDest>`.
 4. **Mapper...Map()**
 <br/>
-`var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
-<br/>
-`TDest dest = Mapper.From<TSource>(source).To<TDest>();` or
-<br/>
-`Mapper.From<TSource>(source).To<TDest>(dest).Map();`
-<br/>
- — Maps source to dest. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
-<br/>
 `var dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>().Map();` or
 <br/>
 `TDest dest = Mapper.From<TSource>(source).To<TDest>().Using<TMapper>();` or
 <br/>
 `Mapper.From<TSource>(source).To<TDest>(dest).Using<TMapper>().Map();`
 <br/> 
- — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
+ — Maps source to dest. Gets mapping Delegate from _Cache_ or receives it _Delegate_ from _TMapper_ instance. _TMapper_ should implement `IPropertiesMapper<TSource, TDest>`.
+<br/>
+`var dest = Mapper.From<TSource>(source).To<TDest>().Map();` or
+<br/>
+`TDest dest = Mapper.From<TSource>(source).To<TDest>();` or
+<br/>
+`Mapper.From<TSource>(source).To<TDest>(dest).Map();`
+<br/>
+ — Maps source to dest. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance (if `IPropertiesMapper<TSource, TDest>` is implemented).
 5. **Enumerable.Map().Select()**
-<br/>
-`IEnumerable<TDest> result = enumerable.Map().To<TDest>();`
-<br/>
- — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance.
 <br/>
 `IEnumerable<TDest> result = enumerable.Map().To<TDest>(m=>m.Using<TMapper>());`
 <br/>
- — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance.
+ — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or receives it from _TMapper_ instance. _TMapper_ should implement `IPropertiesMapper<TSource, TDest>`.
+<br/>
+`IEnumerable<TDest> result = enumerable.Map().To<TDest>();`
+<br/>
+ — Maps IEnumerable of sources to IEnumerables of destanations. Gets mapping Delegate from _Cache_ or tries to receive it from _TSource_ or _TDest_ instance (if `IPropertiesMapper<TSource, TDest>` is implemented).
 6. **Queryable.Project().To()**
-<br/>
-`IQueryable<TDest> result = queryable.Project().To<TDest>();`
-<br/>
- — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or tries to receive it from _TDest_ instance.
 <br/>
 `IQueryable<TDest> reult = queryable.Project().To<TDest>(p=>p.Using<TSelect>());`
 <br/>
- — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or receives it from _TMapper_ instance.
+ — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or receives it from _TSelect_ instance.  _TSelect_ should implement `ISelectExpression<TSource, TDest>`.
+<br/>
+`IQueryable<TDest> result = queryable.Project().To<TDest>();`
+<br/>
+ — Projects IQueryable of sources to IQueryable of destanations. Gets Projection expression from _Cache_ or tries to receive it from _TDest_ instance (if `ISelectExpression<TSource, TDest>` is implemented).
