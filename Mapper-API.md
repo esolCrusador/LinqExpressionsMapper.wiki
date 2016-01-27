@@ -157,3 +157,5 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
         s => s.Enrollments.Where(e => e.Grade <= Grade.C).Select(e => e.Course),
         s => s.PositiveGradedCourses,
         Mapper.From<Course>().To<CourseBaseModel>().GetExpression());
+
+    select = select.InheritInit(Mapper.From<Student>().To<StudentBaseModel>().GetExpression());
