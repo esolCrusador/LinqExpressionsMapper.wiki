@@ -84,7 +84,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 
 
 ## Expressions Extensions API
-Example:
+**Example:**
 
     Expression<Func<Student, StudentWithCoursesModel>> select = student =>
         new StudentWithCoursesModel
@@ -127,4 +127,5 @@ Example:
     //        })
     //};
 
-1. Inheritance
+1. **Inheritance**
+`select = select.InheritInit(baseExpression);`
