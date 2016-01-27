@@ -143,9 +143,10 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 `        Mapper.From<Course>().To<CourseBaseModel>().GetExpression()/*memberInit*/);`
  — Adds Target _Single_(_Enumerable_) `member` initialization from _Single_(_Enumerable_) `sourceMember` using `memberInit` projection expression.
 3. **ApplyExpressions** expressions **Invoke**
-
+`
     select = student => new StudentWithCoursesModel
     {
         Courses = student.Enrollments.Select(er => memberInit.Invoke(er.Course))
     };
     select = select.ApplyExpressions();
+`
