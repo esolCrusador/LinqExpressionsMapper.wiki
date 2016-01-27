@@ -15,7 +15,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `Mapper.RegisterAll(/*IMultipleMappings*/mapper);`
 <br/>
- — Registers all implemented `IPropertiesMapper<TSource,TDest>`,<br/> `ISelectExpression<TSource, TSelect>`, and etc. of mapper in _Cache_.
+ — Registers all implemented by _mapper_ _Type_ `IPropertiesMapper<TSource,TDest>`,<br/> `ISelectExpression<TSource, TSelect>`, ... interfaces in _Cache_.
 3. **Mapper...GetExpression()**
 <br/>
 `var expr = Mapper.From<TSource>().To<TDest>().Using<TMapper>().GetExpression();` or
