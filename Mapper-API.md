@@ -9,8 +9,10 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `ISelectExpression<TSource, TDest>`
 <br/>
- — Class implementing this interface contains `Expression<Func<TSource, TDest>> GetExpression()` method and in fact is factory of projection expression. If this method is used via _Mapper_ Class it is cached and executed only _once_.
-
+ — Class implementing this interface implements `Expression<Func<TSource, TDest>> GetExpression()` method and in fact is factory of projection expression. If this method is used via _Mapper_ Class its result executed only _once_ because it is cached.
+`IDynamicSelectExpression<TSource, TDest>`
+<br/>
+ — Class implementing this interface implements `Expression<Func<TSource, TDest>> GetExpression()` method and in fact is factory of projection expression. If this method is used via _Mapper_ Class than _Factory_ _Delegate_ is cached.
 ## Mapper _Cache_ API
 
 1. **Mapper.Register()** 
