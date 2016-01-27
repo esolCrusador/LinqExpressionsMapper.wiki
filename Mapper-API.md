@@ -98,6 +98,7 @@ Project is available on [nuget.org](https://www.nuget.org/packages/LinqExpressio
 <br/>
 `select = select.InheritInit(Mapper.From<Course>().To<CourseBaseModel>().GetExpression());`
 <br/>
+<br/>
 `// Result: Expression<Func<Course, CourseModel>> select = course => new CourseModel`
 <br/>
 `//{`
